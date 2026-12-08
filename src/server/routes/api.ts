@@ -150,7 +150,7 @@ api.post('/finish', async (c) => {
     return c.json<FinishResponse>({ type: 'finish', ranked: false, rank: null, pilotsToday: await redis.zCard(k(day, 'board')), streak: 0, flair: null, board: await board(day) });
   }
   const already = await redis.zScore(k(day, 'board'), username);
-  let ranked = false, streak = 0, flair: string | null = null;
+  let ranked = false, streak: number, flair: string | null = null;
   if (already === undefined || already === null) {
     ranked = true;
     await redis.zAdd(k(day, 'board'), { member: username, score: ms });
