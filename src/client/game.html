@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0" />
+    <link rel="stylesheet" type="text/css" href="game.css" />
+    <title>avi-air</title>
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+    <div id="hurt" class="hurt"></div>
+    <div id="loading" class="loading"><div class="bar"><i></i></div><span>Loading today’s sky</span></div>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="eyebrow" id="hud-day">Day 1</div>
+          <div class="time"><b id="hud-time">0.0</b><small>s</small></div>
+        </div>
+        <div class="hud-right">
+          <div class="pos" id="hud-pos">solo</div>
+          <div class="lives" id="hud-lives"></div>
+        </div>
+      </div>
+      <div class="hud-row">
+        <div class="stat"><span class="ring-ico"></span><b id="hud-rings">0/14</b></div>
+        <div class="stat soft" id="hud-mode">counted run</div>
+        <div class="stat soft" id="hud-streak">first flight</div>
+      </div>
+      <div class="progress"><i id="hud-progress"></i></div>
+      <div class="hint" id="hud-hint">Drag anywhere to steer. Fly through the rings, dodge the rocks.</div>
+    </div>
+
+    <div id="count" class="count hidden">3</div>
+    <div id="tut" class="tut hidden">
+      <div class="tut-row"><span class="tut-ico drag"></span><b>Drag anywhere</b> to steer</div>
+      <div class="tut-row"><span class="tut-ico ring"></span><b>Gold rings</b> boost you. Missing one costs 3s</div>
+      <div class="tut-row"><span class="tut-ico rock"></span><b>Rocks</b> cost a life. Three and you’re out</div>
+      <div class="tut-row"><span class="tut-ico fast"></span>It gets <b>faster</b> the further you fly</div>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="start" class="sheet">
+      <div class="card">
+        <div class="row">
+          <img id="start-avatar" class="avatar" alt="" />
+          <div>
+            <div class="eyebrow" id="start-day">Day 1</div>
+            <h1 id="start-title">avi-air</h1>
+          </div>
+        </div>
+        <p class="lede">A new course every day, the same for every pilot. Thread the rings, dodge the rocks, beat today’s best.</p>
+        <div class="seg" id="world-pick" role="group" aria-label="World">
+          <button data-world="islands"><span class="sw sw-clear"></span>Sky Islands</button>
+          <button data-world="valley"><span class="sw sw-valley"></span>Snow Valley</button>
+        </div>
+        <div class="chips" id="start-facts"></div>
+        <button class="primary" id="fly">Fly today’s course</button>
+        <button class="link mute" id="mute" aria-pressed="true">Sound on</button>
+        <div class="lobby">
+          <div class="lobby-head">
+            <div>
+              <div class="eyebrow"><span class="dot"></span>Live race</div>
+              <div class="lobby-text" id="lobby-text">Looking for pilots…</div>
+            </div>
+            <div class="faces" id="lobby-faces"></div>
+          </div>
+          <button class="ghost" id="race-live" disabled>Race everyone here</button>
+        </div>
+        <div class="board" id="start-board"></div>
+      </div>
+    </section>
+
+    <section id="result" class="sheet hidden">
+      <div class="card">
+        <div class="row">
+          <img id="res-avatar" class="avatar" alt="" />
+          <div>
+            <div class="eyebrow" id="res-day">Day 1 · landed</div>
+            <h1 id="res-title">Gold run</h1>
+          </div>
+          <div class="medal gold" id="res-medal"></div>
+        </div>
+        <div class="grid3">
+          <div class="cell"><b id="res-time">0.0s</b><span>time</span></div>
+          <div class="cell"><b id="res-rings">0/14</b><span>rings</span></div>
+          <div class="cell"><b id="res-rank">–</b><span>today</span></div>
+        </div>
+        <div class="flair hidden" id="res-flair"></div>
+        <div class="note" id="res-note"></div>
+        <div id="res-sky-wrap">
+          <div class="eyebrow">Write it in the sky</div>
+          <div class="chips pick" id="res-msgs"></div>
+        </div>
+        <div>
+          <div class="eyebrow">Pick tomorrow’s sky</div>
+          <div class="grid3 pick" id="res-votes"></div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="share">Share my run in the comments</button>
+          <button class="ghost" id="again">Fly again (practice)</button>
+          <button class="link" id="menu">Back to start</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="game.ts" defer></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+:root { --accent: #d9381e; --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; font-family: var(--font); color: #fff; background: #6f97c4; -webkit-font-smoothing: antialiased; }
+.hero { position: absolute; inset: 0; background: url('/hero.jpg') center 40% / cover no-repeat; animation: drift 18s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 16, 32, 0) 35%, rgba(8, 16, 32, .55) 70%, rgba(8, 16, 32, .82)); }
+@keyframes drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.12) translate(-2%, -1%); } }
+.content { position: relative; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px; padding: 20px 20px 22px; }
+.eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .9; }
+h1 { font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.lede { font-size: 15px; line-height: 1.4; opacity: .92; max-width: 34ch; }
+.meta { font-size: 13px; font-weight: 600; opacity: .95; min-height: 1em; }
+.start { margin-top: 8px; width: 100%; max-width: 360px; background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 15px 20px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.start:active { transform: translateY(1px); }
+.start:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .hero { animation: none; } }
