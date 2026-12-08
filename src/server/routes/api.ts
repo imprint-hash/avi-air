@@ -219,6 +219,12 @@ api.post('/share', async (c) => {
     await reddit.submitComment({ id: postId, text, runAs: 'USER' });
     return c.json({ ok: true, text });
   } catch (e) {
+    console.error('share as user failed, posting as the app', e);
+  }
+  try {
+    await reddit.submitComment({ id: postId, text: `u/${username} flew Day ${day} in ${t}s, #${(rank ?? 0) + 1} today. Beat it!` });
+    return c.json({ ok: true, text });
+  } catch (e) {
     console.error('share failed', e);
     return c.json({ ok: false, text }, 200);
   }
