@@ -49,13 +49,22 @@
             <h1 id="start-title">avi-air</h1>
           </div>
         </div>
-        <p class="lede">A new course every day, the same for every pilot. Thread the rings, dodge the rocks, beat today’s best.</p>
+        <p class="lede" id="start-lede">A new course every day, the same for every pilot. Thread the rings, dodge the rocks, beat today’s best.</p>
+        <div class="seg" id="run-pick" role="group" aria-label="Run">
+          <button data-run="full">Full course</button>
+          <button data-run="sprint">Sprint · 20s</button>
+        </div>
         <div class="seg" id="world-pick" role="group" aria-label="World">
           <button data-world="islands"><span class="sw sw-clear"></span>Sky Islands</button>
           <button data-world="valley"><span class="sw sw-valley"></span>Snow Valley</button>
         </div>
         <div class="chips" id="start-facts"></div>
         <button class="primary" id="fly">Fly today’s course</button>
+        <div class="tools">
+          <span class="coins"><i></i><b class="coin-n">0</b></span>
+          <button class="ghost small" id="open-hangar">Hangar</button>
+          <button class="ghost small" id="open-build">Build a course</button>
+        </div>
         <button class="link mute" id="mute" aria-pressed="true">Sound on</button>
         <div class="lobby">
           <div class="lobby-head">
@@ -92,7 +101,7 @@
           <div class="eyebrow">Write it in the sky</div>
           <div class="chips pick" id="res-msgs"></div>
         </div>
-        <div>
+        <div id="res-vote-wrap">
           <div class="eyebrow">Pick tomorrow’s sky</div>
           <div class="grid3 pick" id="res-votes"></div>
         </div>
@@ -100,6 +109,53 @@
           <button class="primary" id="share">Share my run in the comments</button>
           <button class="ghost" id="again">Fly again (practice)</button>
           <button class="link" id="menu">Back to start</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="hangar" class="sheet hidden">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="eyebrow">Hangar</div>
+            <h1>Paint and co-pilots</h1>
+          </div>
+          <span class="coins big"><i></i><b class="coin-n">0</b></span>
+        </div>
+        <p class="lede">Earn coins by landing runs, hitting rings, sharing your run and building courses.</p>
+        <div><div class="eyebrow">Paint</div><div class="items" id="hangar-paint"></div></div>
+        <div><div class="eyebrow">Co-pilot</div><div class="items" id="hangar-pet"></div></div>
+        <button class="ghost" id="hangar-close">Done</button>
+      </div>
+    </section>
+
+    <section id="builder" class="sheet hidden">
+      <div class="card">
+        <div>
+          <div class="eyebrow">Build a course</div>
+          <input id="b-name" class="name" maxlength="28" placeholder="Name your course" autocomplete="off" />
+        </div>
+        <div class="seg three" id="b-twist" role="group" aria-label="Twist">
+          <button data-twist="calm">Calm</button><button data-twist="wavy">Wavy</button><button data-twist="wild">Wild</button>
+        </div>
+        <div class="seg" id="b-world" role="group" aria-label="World">
+          <button data-world="islands"><span class="sw sw-clear"></span>Sky Islands</button>
+          <button data-world="valley"><span class="sw sw-valley"></span>Snow Valley</button>
+        </div>
+        <div class="gate">
+          <button class="link" id="b-prev" aria-label="Previous ring">‹</button>
+          <div class="gate-mid"><b id="b-gate">Ring 1 of 10</b><div class="dots" id="b-dots"></div></div>
+          <button class="link" id="b-next" aria-label="Next ring">›</button>
+        </div>
+        <div class="pads">
+          <div><div class="eyebrow">Ring spot</div><div class="pad" id="b-ring"></div></div>
+          <div><div class="eyebrow">Rocks after it</div><div class="pad" id="b-rocks"></div></div>
+        </div>
+        <div class="note" id="b-note"></div>
+        <div class="actions">
+          <button class="primary" id="b-test">Test flight</button>
+          <button class="ghost" id="b-publish" disabled>Publish to the community</button>
+          <div class="split"><button class="link" id="b-shuffle">Shuffle</button><button class="link" id="b-back">Back</button></div>
         </div>
       </div>
     </section>

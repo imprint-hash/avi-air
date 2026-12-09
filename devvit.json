@@ -50,8 +50,11 @@
     "tasks": {
       "daily-post": {
         "endpoint": "/internal/scheduler/daily-post",
-        "cron": "0 0 * * *"
+        "cron": "0 0,8,16 * * *"
       }
     }
+  },
+  "dev": {
+    "subreddit": "avi_air_dev7"
   }
 }
