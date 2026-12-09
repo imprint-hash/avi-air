@@ -305,12 +305,24 @@ api.post('/share', async (c) => {
   const t = (Number(s) / 1000).toFixed(1);
   const what = r === 'custom' ? `"${course?.name ?? 'this course'}"` : r === 'sprint' ? `the Day ${day} sprint` : `Day ${day}`;
   const text = `Flew ${what} in ${t}s, #${rank + 1} so far. Beat it!`;
+  // Reddit allows one app comment every few seconds; when many players share at once, wait and retry.
+  const isRateLimit = (e: unknown) => String(e).includes('RatelimitError') || String(e).includes('RESOURCE_EXHAUSTED');
+  const wait = (ms: number) => new Promise((res) => setTimeout(res, ms));
+  const tryComment = async (opts: Parameters<typeof reddit.submitComment>[0]) => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try { await reddit.submitComment(opts); return true; } catch (e) {
+        if (!isRateLimit(e) || attempt === 2) throw e;
+        await wait(5500 + Math.floor(Math.random() * 2000));
+      }
+    }
+    return false;
+  };
   let ok = false;
   try {
-    await reddit.submitComment({ id: postId, text, runAs: 'USER' }); ok = true;
+    ok = await tryComment({ id: postId, text, runAs: 'USER' });
   } catch (e) {
     console.error('share as user failed, posting as the app', e);
-    try { await reddit.submitComment({ id: postId, text: `u/${username} flew ${what} in ${t}s, #${rank + 1} so far. Beat it!` }); ok = true; } catch (e2) { console.error('share failed', e2); }
+    try { ok = await tryComment({ id: postId, text: `u/${username} flew ${what} in ${t}s, #${rank + 1} so far. Beat it!` }); } catch (e2) { console.error('share failed', e2); }
   }
   let bonus = 0;
   if (ok) {
